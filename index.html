@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ഗണിതം - STD 5 | ഭാഗങ്ങളുടെ സംഖ്യകൾ</title>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+body{font-family:'Manjari',sans-serif;background:#f0fdf4;color:#0f172a}
+.app-container{max-width:800px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);overflow-x:hidden}
+.screen{display:none;padding:20px;animation:fadeIn .3s}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.btn-main{padding:12px 20px;border-radius:12px;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:12px;width:100%;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);text-align:left}
+.btn-main:active{transform:translateY(4px);box-shadow:none}
+.btn-action{background:#10b981;color:#fff;padding:10px 20px;border-radius:8px;font-weight:700;box-shadow:0 4px 0 #059669;cursor:pointer}
+.header{background:#047857;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;margin-bottom:20px}
+.header h1{font-size:1.15rem;font-weight:700;margin:0}
+.back-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:1.2rem;padding:4px 12px;border-radius:8px;cursor:pointer}
+.category-card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:20px}
+.category-title{font-size:1.2rem;font-weight:700;margin-bottom:16px;border-bottom:2px dashed #cbd5e1;padding-bottom:8px}
+.content-card{background:#fff;border:2px solid #a7f3d0;border-radius:12px;padding:16px;margin-bottom:16px}
+.quiz-opt,.match-item{padding:12px;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:8px;cursor:pointer;text-align:center;font-weight:700}
+.match-item.selected{background:#bae6fd;border-color:#0284c7}
+.match-item.matched{background:#bbf7d0;border-color:#16a34a;color:#16a34a}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.memory-card{aspect-ratio:1;background:#f59e0b;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:transparent;cursor:pointer;box-shadow:0 4px 0 #b45309;padding:6px;text-align:center}
+.memory-card.revealed,.memory-card.matched{background:#fff;color:#1f2937;border:2px solid #f59e0b;box-shadow:none}
+.memory-card.matched{background:#d1fae5;border-color:#059669}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:12px 24px;border-radius:8px;z-index:1000;display:none;opacity:0;font-weight:700;max-width:90%;text-align:center}
+.toast.show{display:block;opacity:1}
+input.game-input{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:8px;font-size:1.1rem;text-align:center;font-weight:700;margin-bottom:10px}
+.pie{width:160px;height:160px;border-radius:50%;margin:12px auto;border:4px solid #334155;overflow:hidden;position:relative}
+.bar{height:36px;border:2px solid #334155;border-radius:6px;display:flex;overflow:hidden;margin:8px 0}
+.seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;border-right:1px solid #334155}
+.seg:last-child{border-right:none}
+.race-track{height:40px;background:#e2e8f0;border-radius:20px;position:relative;margin:20px 0;border:2px solid #cbd5e1;overflow:hidden}
+.car{font-size:2rem;position:absolute;top:-5px;left:0;transition:left .3s}
+@media print{.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app-container">
+
+<div id="homeScreen" class="screen active">
+  <div class="text-center mb-6 pt-2">
+    <h1 class="text-3xl font-bold text-emerald-800 mb-1">ഗണിതം - STD 5</h1>
+    <p class="text-emerald-600 font-bold">യൂണിറ്റ് 5: ഭാഗങ്ങളുടെ സംഖ്യകൾ</p>
+    <p class="text-sm text-gray-500">പകുതി • കാൽ • മുക്കാൽ • ഭിന്നസംഖ്യ • മിശ്രസംഖ്യ</p>
+  </div>
+
+  <div class="category-card border-blue-200">
+    <h3 class="category-title text-blue-800">📖 1. പഠിക്കാം</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-blue-500" onclick="showScreen('learn1')"><span class="text-2xl">🥞</span> പകുതി എന്നാൽ ½</button>
+      <button class="btn-main bg-cyan-500" onclick="showScreen('learn2')"><span class="text-2xl">🍕</span> കാൽ, മുക്കാൽ, തുല്യഭിന്നം</button>
+      <button class="btn-main bg-sky-500" onclick="showScreen('learn3')"><span class="text-2xl">⅓</span> മൂന്ന് ഭാഗങ്ങൾ</button>
+      <button class="btn-main bg-indigo-500" onclick="showScreen('learn4')"><span class="text-2xl">1½</span> മുഴുവനും ഭാഗവും</button>
+    </div>
+  </div>
+
+  <div class="category-card border-pink-200">
+    <h3 class="category-title text-pink-800">🎨 2. കാണുക, തിരിച്ചറിയുക</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-pink-500" onclick="initPie();showScreen('pieScreen')"><span class="text-2xl">⭕</span> വട്ടം വായിക്കാം</button>
+      <button class="btn-main bg-rose-500" onclick="initEqual();showScreen('eqScreen')"><span class="text-2xl">⚖️</span> ഒരുപോലെയുള്ള ഭാഗം?</button>
+      <button class="btn-main bg-fuchsia-500" onclick="initName();showScreen('nameScreen')"><span class="text-2xl">🗣️</span> അര / കാൽ / മുക്കാൽ</button>
+      <button class="btn-main bg-purple-500" onclick="initBar();showScreen('barScreen')"><span class="text-2xl">📏</span> നാടയുടെ ഭാഗം</button>
+    </div>
+  </div>
+
+  <div class="category-card border-amber-200">
+    <h3 class="category-title text-amber-800">🧩 3. തുല്യഭിന്നങ്ങളും മിശ്രവും</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-amber-500" onclick="initEquiv();showScreen('equivScreen')"><span class="text-2xl">🟰</span> തുല്യഭിന്നങ്ങൾ</button>
+      <button class="btn-main bg-orange-500" onclick="initHalfTable();showScreen('halfScreen')"><span class="text-2xl">📋</span> പകുതിയുടെ പട്ടിക</button>
+      <button class="btn-main bg-yellow-500 text-gray-900" onclick="initMixed();showScreen('mixScreen')"><span class="text-2xl">➕</span> മിശ്രസംഖ്യ</button>
+      <button class="btn-main bg-lime-500" onclick="initBuild();showScreen('buildScreen')"><span class="text-2xl">🧱</span> ഭിന്നം ഉണ്ടാക്കാം</button>
+    </div>
+  </div>
+
+  <div class="category-card border-teal-200">
+    <h3 class="category-title text-teal-800">🎮 4. കളികൾ</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-teal-500" onclick="initMem();showScreen('memScreen')"><span class="text-2xl">🃏</span> മെമ്മറി</button>
+      <button class="btn-main bg-emerald-500" onclick="initRace();showScreen('raceScreen')"><span class="text-2xl">🏎️</span> ഭിന്ന റേസ്</button>
+      <button class="btn-main bg-green-500" onclick="initQuick();showScreen('quickScreen')"><span class="text-2xl">⚡</span> വേഗക്വിസ്</button>
+      <button class="btn-main bg-cyan-600" onclick="initColor();showScreen('colorScreen')"><span class="text-2xl">🎨</span> നിറം കൊടുക്കൂ</button>
+    </div>
+  </div>
+
+  <div class="category-card border-emerald-200">
+    <h3 class="category-title text-emerald-800">📝 5. പരീക്ഷാ കോർണർ</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <button class="btn-main bg-teal-600" onclick="initQuiz();showScreen('quizScreen')"><span class="text-2xl">❓</span> മെഗാ ക്വിസ്</button>
+      <button class="btn-main bg-emerald-600" onclick="showScreen('matchScreen')"><span class="text-2xl">🔗</span> ക്രോസ് മാച്ച്</button>
+      <button class="btn-main bg-green-600" onclick="showScreen('modelQPScreen')"><span class="text-2xl">📋</span> മോഡൽ ചോദ്യപേപ്പർ</button>
+      <button class="btn-main bg-lime-600" onclick="showScreen('unitTestScreen')"><span class="text-2xl">📄</span> യൂണിറ്റ് ടെസ്റ്റ്</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEARN 1 -->
+<div id="learn1" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>പകുതി = ½</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>മിനി പറഞ്ഞു: മുഴുവൻ ദോശ വേണ്ട, <b>പകുതി</b> മതി. പകുതി ദോശ = അര ദോശ.</p>
+    <p>ഒരുപോലെയുള്ള <b>രണ്ട് ഭാഗങ്ങളിൽ ഒന്ന്</b> ആണ് പകുതി. കണക്കിൽ എഴുതുന്നത് <b>½</b> — «രണ്ടിൽ ഒന്ന്».</p>
+    <ul class="list-disc pl-5">
+      <li>വട്ടത്തിന്റെ പകുതി നീല, പകുതി ചുവപ്പ് → ഓരോന്നും ½</li>
+      <li>1 മീറ്ററിന്റെ പകുതി = ½ മീറ്റർ</li>
+      <li>1 ലിറ്ററിന്റെ പകുതി = ½ ലിറ്റർ</li>
+    </ul>
+    <p class="bg-amber-50 p-3 rounded-xl"><b>ശ്രദ്ധ:</b> ഭാഗങ്ങൾ ഒരുപോലെ അല്ലെങ്കിൽ അത് ½ അല്ല. നിറം കൊടുത്ത ഭാഗം വലുതോ ചെറുതോ ആയാൽ പകുതിയല്ല.</p>
+    <p>സമചതുരത്തെ നടുവിൽ ലംബമായോ തിരശ്ചീനമായോ മുറിച്ചാലും ഓരോന്നും ½.</p>
+  </div>
+</div>
+
+<div id="learn2" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>കാലും മുക്കാലും</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>വട്ടം നാല് സമഭാഗമായി മുറിച്ചാൽ ഓരോന്നും <b>നാലിൽ ഒന്ന് = ¼</b>. സാധാരണ ഭാഷയിൽ <b>കാൽ</b>.</p>
+    <p>രണ്ട് കഷണം ചേർത്താൽ <b>2/4</b>. ഇത് വട്ടത്തിന്റെ പകുതിയും ആണ്.</p>
+    <p class="text-center text-2xl font-black text-emerald-700">²⁄₄ = ½</p>
+    <p>മൂന്ന് കഷണം = <b>¾</b> = <b>മുക്കാൽ</b>.</p>
+    <p>ആറ് സമഭാഗം: ഓരോന്നും ⅙. മൂന്നെണ്ണം = ³⁄₆ = ½.</p>
+    <p>എട്ട് സമഭാഗം: നാലെണ്ണം = ⁴⁄₈ = ½.</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-center border-collapse text-sm">
+        <tr class="bg-emerald-100 font-bold"><th class="border p-2">ആകെ ഭാഗം</th><th class="border p-2">എടുക്കേണ്ടത്</th><th class="border p-2">പറയുന്നത്</th><th class="border p-2">എഴുതുന്നത്</th></tr>
+        <tr><td class="border p-2">2</td><td class="border p-2">1</td><td class="border p-2">രണ്ടിൽ ഒന്ന്</td><td class="border p-2">½</td></tr>
+        <tr><td class="border p-2">4</td><td class="border p-2">2</td><td class="border p-2">നാലിൽ രണ്ട്</td><td class="border p-2">²⁄₄</td></tr>
+        <tr><td class="border p-2">6</td><td class="border p-2">3</td><td class="border p-2">ആറിൽ മൂന്ന്</td><td class="border p-2">³⁄₆</td></tr>
+        <tr><td class="border p-2">8</td><td class="border p-2">4</td><td class="border p-2">എട്ടിൽ നാല്</td><td class="border p-2">⁴⁄₈</td></tr>
+      </table>
+    </div>
+    <p>മറ്റ് തുല്യതകൾ: <b>²⁄₆ = ⅓</b>, <b>⁴⁄₆ = ⅔</b></p>
+  </div>
+</div>
+
+<div id="learn3" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>മൂന്ന് ഭാഗങ്ങൾ</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>വട്ടം മൂന്ന് സമഭാഗമായി മുറിച്ചാൽ ഓരോന്നും <b>⅓</b> — മൂന്നിൽ ഒന്ന്.</p>
+    <p>1 മീറ്റർ നാട മൂന്നായി മുറിച്ചാൽ ഓരോന്നും ⅓ മീറ്റർ.</p>
+    <p>1 ലിറ്റർ പാൽ 3 പേർക്ക് വീതിച്ചാൽ ഓരോരുത്തർക്കും ⅓ ലിറ്റർ.</p>
+    <p>രണ്ട് കഷണം ചേർത്താൽ <b>⅔</b> — മൂന്നിൽ രണ്ട്.</p>
+    <p>സമചതുരം 3 സെ.മീ. വശം; 1 സെ.മീ. വീതമുള്ള വരകൾ → ചെറിയ ഭാഗം ⅓, വലിയ ഭാഗം ⅔.</p>
+  </div>
+</div>
+
+<div id="learn4" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>മുഴുവനും ഭാഗവും</h1></div>
+  <div class="content-card text-sm space-y-3">
+    <p>ഭാഗങ്ങളുടെ കണക്കിന് ഉപയോഗിക്കുന്ന ½, ⅓, ¼, ⅕, ⅙, … എന്നിവയെ <b>ഭിന്നസംഖ്യകൾ</b> എന്ന് പറയുന്നു.</p>
+    <p>ഒരു ലിറ്ററും അര ലിറ്ററും ചേർന്നാൽ <b>ഒന്നര ലിറ്റർ = 1½ ലിറ്റർ</b>.</p>
+    <p>രണ്ട് ലിറ്ററും ഒരു കാലും = <b>രണ്ടുകാൽ = 2¼ ലിറ്റർ</b>.</p>
+    <p>ഒരു മുഴുവൻ വട്ടവും ഒരു കാൽ വട്ടവും = <b>1¼</b>.</p>
+    <p>ഒരു മുഴുവനും മൂന്നിൽ ഒന്നും = <b>1⅓</b>.</p>
+    <p>ഒരു മീറ്റർ + അര മീറ്റർ = <b>1½ മീറ്റർ</b>.</p>
+    <p class="bg-blue-50 p-3 rounded-xl">ഇങ്ങനെ മുഴുവൻ സംഖ്യയും ഭിന്നസംഖ്യയും ചേർന്നതിനെ <b>മിശ്രസംഖ്യ</b> എന്ന് പറയാം.</p>
+  </div>
+</div>
+
+<!-- PIE ID -->
+<div id="pieScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>വട്ടം വായിക്കാം</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-2">നിറമുള്ള ഭാഗം എത്ര?</p>
+    <div id="pieVis" class="pie"></div>
+    <div class="grid grid-cols-2 gap-3" id="pieOpts"></div>
+  </div>
+</div>
+
+<div id="eqScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>ഒരുപോലെയോ?</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-3">നിറമുള്ള ഭാഗം ശരിക്കും പകുതിയാണോ? (ഭാഗങ്ങൾ തുല്യമാണോ?)</p>
+    <div id="eqVis" class="h-40 rounded-xl mx-auto mb-4 max-w-xs border-4 border-slate-700 overflow-hidden"></div>
+    <div class="grid grid-cols-2 gap-3">
+      <button class="quiz-opt py-4" onclick="checkEq(true)">തുല്യ ഭാഗം ✅</button>
+      <button class="quiz-opt py-4" onclick="checkEq(false)">തുല്യമല്ല ❌</button>
+    </div>
+  </div>
+</div>
+
+<div id="nameScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>പേര് പറയൂ</h1></div>
+  <div class="content-card text-center">
+    <div class="text-5xl font-black text-emerald-700 my-4" id="nmFrac">¼</div>
+    <p class="text-sm text-gray-500 mb-4">സാധാരണ ഭാഷയിൽ എന്ത് പറയും?</p>
+    <div class="grid grid-cols-2 gap-3" id="nmOpts"></div>
+  </div>
+</div>
+
+<div id="barScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>നാടയുടെ ഭാഗം</h1></div>
+  <div class="content-card">
+    <p class="font-bold text-center mb-2" id="barQ">1 മീറ്റർ നാട. നിറമുള്ള ഭാഗം എത്ര മീറ്റർ?</p>
+    <p class="text-center text-xs text-gray-500">1 മീറ്റർ</p>
+    <div id="barVis" class="bar"></div>
+    <div class="grid grid-cols-2 gap-3 mt-4" id="barOpts"></div>
+  </div>
+</div>
+
+<div id="equivScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>തുല്യഭിന്നങ്ങൾ</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-3" id="eqQ">²⁄₄ ന് തുല്യമായത്?</p>
+    <div class="grid grid-cols-2 gap-3" id="eqOpts"></div>
+  </div>
+</div>
+
+<div id="halfScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>പകുതിയുടെ പട്ടിക</h1></div>
+  <div class="content-card">
+    <p class="font-bold mb-3" id="hfQ"></p>
+    <input id="hfAns" class="game-input" placeholder="ഉദാ: 3/6 അല്ലെങ്കിൽ 3">
+    <div class="flex gap-2">
+      <button class="btn-action flex-1" onclick="checkHalf()">പരിശോധിക്കുക</button>
+      <button class="bg-gray-200 font-bold px-4 rounded-lg" onclick="initHalfTable()">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="mixScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>മിശ്രസംഖ്യ</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-3" id="mxQ">1 ലിറ്റർ + ½ ലിറ്റർ = ?</p>
+    <div class="grid grid-cols-2 gap-3" id="mxOpts"></div>
+  </div>
+</div>
+
+<div id="buildScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>ഭിന്നം ഉണ്ടാക്കാം</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-2" id="bdQ">4 സമഭാഗത്തിൽ 3 എണ്ണം. ഭിന്നസംഖ്യ?</p>
+    <div class="flex justify-center gap-2 items-center my-4 text-3xl font-black">
+      <input id="bdN" type="number" class="game-input w-20 mb-0">
+      <span>/</span>
+      <input id="bdD" type="number" class="game-input w-20 mb-0">
+    </div>
+    <div class="flex gap-2">
+      <button class="btn-action flex-1" onclick="checkBuild()">പരിശോധിക്കുക</button>
+      <button class="bg-gray-200 font-bold px-4 rounded-lg" onclick="initBuild()">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="memScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>മെമ്മറി</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-3">തുല്യമായവ യോജിപ്പിക്കുക</p>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div class="flex justify-between mt-4">
+      <p id="memoryMoves" class="font-bold text-emerald-600">നീക്കങ്ങൾ: 0</p>
+      <button class="btn-action" onclick="initMem()">Restart</button>
+    </div>
+  </div>
+</div>
+
+<div id="raceScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>ഭിന്ന റേസ്</h1></div>
+  <div class="content-card text-center">
+    <div class="font-bold text-blue-600">പോയിന്റ്: <span id="racePts">0</span>/100</div>
+    <div class="race-track"><div class="car" id="raceCar">🏎️</div></div>
+    <p class="text-2xl font-black my-3" id="raceQ"></p>
+    <div class="grid grid-cols-2 gap-3" id="raceOpts"></div>
+  </div>
+</div>
+
+<div id="quickScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>വേഗക്വിസ്</h1></div>
+  <div class="content-card text-center">
+    <p class="text-3xl font-black my-4" id="qkQ"></p>
+    <div class="grid grid-cols-2 gap-3" id="qkOpts"></div>
+    <p class="mt-4 font-bold text-emerald-700" id="qkScore">സ്കോർ: 0</p>
+  </div>
+</div>
+
+<div id="colorScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>നിറം കൊടുക്കൂ</h1></div>
+  <div class="content-card text-center">
+    <p class="font-bold mb-2" id="clQ">6 ഭാഗത്തിൽ പകുതിക്ക് നിറം — എത്ര കഷണം?</p>
+    <div class="flex justify-center gap-1 flex-wrap my-4" id="clParts"></div>
+    <p class="text-sm mb-2">തൊട്ട് നിറം മാറ്റുക. ശരിയായ എണ്ണം നിറച്ചാൽ ശരി.</p>
+    <button class="btn-action w-full" onclick="checkColor()">പരിശോധിക്കുക</button>
+    <button class="bg-gray-200 font-bold w-full py-2 rounded-lg mt-2" onclick="initColor()">Next</button>
+  </div>
+</div>
+
+<div id="quizScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>മെഗാ ക്വിസ്</h1>
+    <div id="quizProgress" class="font-bold bg-white text-emerald-700 px-3 py-1 rounded-lg">1/15</div></div>
+  <div class="content-card min-h-[280px]">
+    <div id="quizQuestionArea">
+      <h3 id="questionText" class="font-bold text-xl mb-6"></h3>
+      <div id="optionsGrid" class="grid gap-3"></div>
+    </div>
+    <div id="quizResultArea" style="display:none" class="text-center py-4">
+      <div class="text-7xl mb-3">🏆</div>
+      <h2 class="text-3xl font-bold text-emerald-600 mb-3">പൂർത്തിയായി!</h2>
+      <p class="text-xl font-bold mb-6">സ്കോർ: <span id="finalScore" class="text-4xl text-blue-600">0</span>/15</p>
+      <button class="btn-action w-full py-4" onclick="initQuiz()">വീണ്ടും</button>
+    </div>
+  </div>
+</div>
+
+<div id="matchScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>ക്രോസ് മാച്ച്</h1></div>
+  <div class="content-card">
+    <p class="text-center font-bold mb-4">യോജിപ്പിക്കുക</p>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-3" id="match-left">
+        <div class="match-item" data-id="a" onclick="selM('left',this)">½</div>
+        <div class="match-item" data-id="b" onclick="selM('left',this)">¼</div>
+        <div class="match-item" data-id="c" onclick="selM('left',this)">¾</div>
+        <div class="match-item" data-id="d" onclick="selM('left',this)">⅓</div>
+        <div class="match-item" data-id="e" onclick="selM('left',this)">1½</div>
+      </div>
+      <div class="flex flex-col gap-3" id="match-right">
+        <div class="match-item" data-id="c" onclick="selM('right',this)">മുക്കാൽ</div>
+        <div class="match-item" data-id="a" onclick="selM('right',this)">അര / പകുതി</div>
+        <div class="match-item" data-id="e" onclick="selM('right',this)">ഒന്നര</div>
+        <div class="match-item" data-id="b" onclick="selM('right',this)">കാൽ</div>
+        <div class="match-item" data-id="d" onclick="selM('right',this)">മൂന്നിൽ ഒന്ന്</div>
+      </div>
+    </div>
+    <button class="btn-action w-full mt-6" onclick="resetM()">Reset</button>
+  </div>
+</div>
+
+<div id="modelQPScreen" class="screen">
+  <div class="header"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>മോഡൽ ചോദ്യപേപ്പർ</h1></div>
+  <div class="content-card text-sm">
+    <div class="text-center mb-4 border-b-2 pb-2">
+      <h2 class="text-xl font-bold text-emerald-800">മോഡൽ ചോദ്യപേപ്പർ - ഗണിതം</h2>
+      <p class="text-gray-500 font-bold">ക്ലാസ് 5 | യൂണിറ്റ് 5: ഭാഗങ്ങളുടെ സംഖ്യകൾ</p>
+    </div>
+    <div class="space-y-4">
+      <p><b>1.</b> പകുതി ഭിന്നസംഖ്യയായി: ____ &nbsp; (½, ⅓, ¼)</p>
+      <p><b>2.</b> ²⁄₄ = ____ &nbsp; (⅓, ½, ¾)</p>
+      <p><b>3.</b> നാലിൽ മൂന്ന് സാധാരണ ഭാഷയിൽ: ____</p>
+      <p><b>4.</b> ³⁄₆ = ____</p>
+      <p><b>5.</b> ²⁄₆ = ____</p>
+      <p><b>6.</b> 1 + ½ = ____</p>
+      <p><b>7.</b> വട്ടം 8 സമഭാഗം. പകുതിക്ക് എത്ര കഷണം?</p>
+    </div>
+    <button class="btn-action w-full mt-5" onclick="document.getElementById('modelAnswers').classList.toggle('hidden')">ഉത്തരങ്ങൾ</button>
+    <div id="modelAnswers" class="hidden mt-3 p-3 bg-green-50 rounded-xl border-2 border-green-200">
+      1) ½ &nbsp; 2) ½ &nbsp; 3) മുക്കാൽ &nbsp; 4) ½ &nbsp; 5) ⅓ &nbsp; 6) 1½ &nbsp; 7) 4
+    </div>
+  </div>
+</div>
+
+<div id="unitTestScreen" class="screen">
+  <div class="header no-print"><button class="back-btn" onclick="showScreen('homeScreen')">⬅</button><h1>യൂണിറ്റ് ടെസ്റ്റ്</h1></div>
+  <div class="flex gap-3 mb-4 no-print px-4">
+    <button class="flex-1 bg-blue-100 text-blue-700 py-3 rounded-xl font-bold border border-blue-300" onclick="window.print()">🖨️ പ്രിന്റ്</button>
+    <button class="flex-1 bg-red-100 text-red-700 py-3 rounded-xl font-bold border border-red-300" onclick="downloadPDF()">⬇️ PDF</button>
+  </div>
+  <div class="content-card text-sm mx-4" id="printableQP" style="padding:28px">
+    <div class="text-center mb-5 border-b-2 border-black pb-2">
+      <h2 class="text-xl font-bold">യൂണിറ്റ് മൂല്യനിർണ്ണയം</h2>
+      <h3 class="font-bold">ഗണിതം - ക്ലാസ് 5 | യൂണിറ്റ് 5: ഭാഗങ്ങളുടെ സംഖ്യകൾ</h3>
+      <p>40 മിനിറ്റ് | 20 സ്കോർ</p>
+    </div>
+    <p class="font-bold mb-2">1. പട്ടിക പൂർത്തിയാക്കുക (4)</p>
+    <table class="w-full border-2 border-black text-center mb-4 text-sm">
+      <tr><th class="border border-black p-1">ആകെ ഭാഗം</th><th class="border border-black p-1">പകുതിക്ക്</th><th class="border border-black p-1">എഴുതുന്നത്</th></tr>
+      <tr><td class="border border-black p-2">2</td><td class="border border-black p-2">1</td><td class="border border-black p-2">½</td></tr>
+      <tr><td class="border border-black p-2">4</td><td class="border border-black p-2"></td><td class="border border-black p-2"></td></tr>
+      <tr><td class="border border-black p-2">6</td><td class="border border-black p-2"></td><td class="border border-black p-2"></td></tr>
+    </table>
+    <p class="font-bold mb-2">2. തുല്യഭിന്നം എഴുതുക (4)</p>
+    <p>എ) ²⁄₄ = ____ &nbsp; ബി) ³⁄₆ = ____ &nbsp; സി) ²⁄₆ = ____ &nbsp; ഡി) ⁴⁄₆ = ____</p>
+    <p class="font-bold mt-4 mb-2">3. പേര് / സംഖ്യ (4)</p>
+    <p>എ) കാൽ = ____ &nbsp; ബി) മുക്കാൽ = ____ &nbsp; സി) അര = ____ &nbsp; ഡി) ഒന്നര = ____</p>
+    <p class="font-bold mt-4 mb-2">4. മിശ്രസംഖ്യ (4)</p>
+    <p>എ) 1 ലിറ്റർ + ½ ലിറ്റർ = ____</p>
+    <p>ബി) 2 ലിറ്റർ + ¼ ലിറ്റർ = ____</p>
+    <p class="font-bold mt-4 mb-2">5. ചിത്രം വിവരിക്കുക (4)</p>
+    <p>വട്ടത്തെ 8 സമഭാഗമാക്കി 2 കഷണത്തിന് നിറം കൊടുത്താൽ ഭിന്നസംഖ്യ രണ്ട് രൂപത്തിൽ എഴുതുക. ഒന്ന് 8-നെ അടിസ്ഥാനമാക്കി, മറ്റൊന്ന് ലഘുവായ തുല്യഭിന്നം.</p>
+    <div class="mt-6 border-b border-dashed"></div>
+    <div class="mt-6 border-b border-dashed"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+</div>
+
+<script>
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showToast(m,d=2200,ok=true){const t=document.getElementById('toast');t.innerText=m;t.style.background=ok?'#10b981':'#ef4444';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d);}
+function shuffle(a){return[...a].sort(()=>Math.random()-.5);}
+function pieCSS(parts,filled,col='#38bdf8'){
+  const slice=360/parts; let stops=[];
+  for(let i=0;i<parts;i++){
+    const c=i<filled?col:'#e2e8f0';
+    stops.push(c+' '+ (i*slice)+'deg '+((i+1)*slice)+'deg');
+  }
+  return `conic-gradient(${stops.join(',')})`;
+}
+
+/* PIE */
+const pies=[{p:2,f:1,a:'½'},{p:4,f:1,a:'¼'},{p:4,f:2,a:'½'},{p:4,f:3,a:'¾'},{p:3,f:1,a:'⅓'},{p:3,f:2,a:'⅔'},{p:6,f:1,a:'⅙'},{p:6,f:3,a:'½'},{p:6,f:2,a:'⅓'},{p:8,f:4,a:'½'},{p:8,f:2,a:'¼'}];
+function initPie(){
+  const it=pies[Math.floor(Math.random()*pies.length)];
+  document.getElementById('pieVis').style.background=pieCSS(it.p,it.f);
+  const opts=shuffle([it.a, ...['½','⅓','¼','⅔','¾','⅙'].filter(x=>x!==it.a).slice(0,3)]);
+  const box=document.getElementById('pieOpts');box.innerHTML='';
+  opts.forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3 text-xl';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('ശരി!');setTimeout(initPie,700);}else showToast('തെറ്റ്',1400,false);};box.appendChild(b);});
+}
+
+/* EQUAL PARTS */
+let eqOk=true;
+function initEqual(){
+  eqOk=Math.random()>.4;
+  const el=document.getElementById('eqVis');
+  if(eqOk){
+    el.style.background='linear-gradient(90deg,#38bdf8 50%,#fecaca 50%)';
+  } else {
+    el.style.background='linear-gradient(90deg,#38bdf8 30%,#fecaca 30%)';
+  }
+}
+function checkEq(ans){if(ans===eqOk){showToast('ശരി! ഭിന്നത്തിന് തുല്യഭാഗം വേണം');setTimeout(initEqual,800);}else showToast('തുല്യമല്ലെങ്കിൽ ½ അല്ല',1800,false);}
+
+/* NAMES */
+const names=[{f:'½',a:'അര / പകുതി',o:['അര / പകുതി','കാൽ','മുക്കാൽ','മൂന്നിൽ ഒന്ന്']},{f:'¼',a:'കാൽ',o:['കാൽ','അര','മുക്കാൽ','ഒന്നര']},{f:'¾',a:'മുക്കാൽ',o:['മുക്കാൽ','കാൽ','അര','മൂന്നിൽ രണ്ട്']},{f:'⅓',a:'മൂന്നിൽ ഒന്ന്',o:['മൂന്നിൽ ഒന്ന്','കാൽ','അര','മുക്കാൽ']},{f:'⅔',a:'മൂന്നിൽ രണ്ട്',o:['മൂന്നിൽ രണ്ട്','മുക്കാൽ','അര','കാൽ']},{f:'1½',a:'ഒന്നര',o:['ഒന്നര','രണ്ടുകാൽ','മുക്കാൽ','അര']}];
+function initName(){
+  const it=names[Math.floor(Math.random()*names.length)];
+  document.getElementById('nmFrac').innerText=it.f;
+  const box=document.getElementById('nmOpts');box.innerHTML='';
+  shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('ശരി!');setTimeout(initName,700);}else showToast('തെറ്റ്',1400,false);};box.appendChild(b);});
+}
+
+/* BAR */
+const bars=[{n:4,f:1,a:'¼ മീറ്റർ'},{n:4,f:2,a:'½ മീറ്റർ'},{n:4,f:3,a:'¾ മീറ്റർ'},{n:2,f:1,a:'½ മീറ്റർ'},{n:3,f:1,a:'⅓ മീറ്റർ'},{n:3,f:2,a:'⅔ മീറ്റർ'},{n:6,f:3,a:'½ മീറ്റർ'},{n:6,f:2,a:'⅓ മീറ്റർ'},{n:6,f:4,a:'⅔ മീറ്റർ'}];
+function initBar(){
+  const it=bars[Math.floor(Math.random()*bars.length)];
+  const el=document.getElementById('barVis');el.innerHTML='';
+  for(let i=0;i<it.n;i++){const s=document.createElement('div');s.className='seg';s.style.background=i<it.f?'#34d399':'#f1f5f9';s.innerText=i<it.f?'●':'';el.appendChild(s);}
+  const opts=shuffle([it.a,'1 മീറ്റർ','¼ മീറ്റർ','⅓ മീറ്റർ','½ മീറ്റർ','⅔ മീറ്റർ','¾ മീറ്റർ'].filter((v,i,arr)=>arr.indexOf(v)===i).slice(0,4));
+  if(!opts.includes(it.a)) opts[0]=it.a;
+  const box=document.getElementById('barOpts');box.innerHTML='';
+  shuffle(opts).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('ശരി!');setTimeout(initBar,700);}else showToast('തെറ്റ്',1400,false);};box.appendChild(b);});
+}
+
+/* EQUIV */
+const eqs=[{q:'²⁄₄ ന് തുല്യം',a:'½',o:['½','⅓','¾','¼']},{q:'³⁄₆ ന് തുല്യം',a:'½',o:['½','⅓','⅔','¼']},{q:'⁴⁄₈ ന് തുല്യം',a:'½',o:['½','¼','⅛','¾']},{q:'²⁄₆ ന് തുല്യം',a:'⅓',o:['⅓','½','⅔','¼']},{q:'⁴⁄₆ ന് തുല്യം',a:'⅔',o:['⅔','⅓','½','¾']},{q:'പകുതിയുടെ മറ്റൊരു രൂപം',a:'²⁄₄',o:['²⁄₄','⅓','¼','¾']}];
+function initEquiv(){
+  const it=eqs[Math.floor(Math.random()*eqs.length)];
+  document.getElementById('eqQ').innerText=it.q;
+  const box=document.getElementById('eqOpts');box.innerHTML='';
+  shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3 text-xl';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('ശരി!');setTimeout(initEquiv,700);}else showToast('തെറ്റ്',1400,false);};box.appendChild(b);});
+}
+
+/* HALF TABLE */
+const halfs=[{q:'6 സമഭാഗമാക്കിയാൽ പകുതിക്ക് എത്ര കഷണം?',a:['3','3/6','³⁄₆']},{q:'8 സമഭാഗമാക്കിയാൽ പകുതിക്ക് എത്ര കഷണം?',a:['4','4/8','⁴⁄₈']},{q:'4 സമഭാഗമാക്കിയാൽ പകുതി എഴുതുന്നത്?',a:['2/4','²⁄₄','1/2','½']},{q:'ആറിൽ മൂന്ന് ഭിന്നമായി?',a:['3/6','³⁄₆','1/2','½']}];
+let curH=null;
+function initHalfTable(){curH=halfs[Math.floor(Math.random()*halfs.length)];document.getElementById('hfQ').innerText=curH.q;document.getElementById('hfAns').value='';}
+function checkHalf(){const v=document.getElementById('hfAns').value.replace(/\s/g,'');if(curH.a.some(x=>x===v||x.replace('⁄','/')===v)){showToast('ശരി!');setTimeout(initHalfTable,800);}else showToast('തെറ്റ്. പകുതി = ആകെ ഭാഗത്തിന്റെ പകുതി',2000,false);}
+
+/* MIXED */
+const mixs=[{q:'1 ലിറ്റർ + ½ ലിറ്റർ = ?',a:'1½',o:['1½','1¼','½','2']},{q:'2 ലിറ്റർ + ¼ ലിറ്റർ = ?',a:'2¼',o:['2¼','2½','1¼','2']},{q:'ഒരു മുഴുവൻ വട്ടം + ഒരു കാൽ = ?',a:'1¼',o:['1¼','1½','¾','2']},{q:'ഒരു മുഴുവൻ + ⅓ = ?',a:'1⅓',o:['1⅓','1½','⅓','2⅓']},{q:'1 മീറ്റർ + ½ മീറ്റർ = ?',a:'1½ മീറ്റർ',o:['1½ മീറ്റർ','½ മീറ്റർ','2 മീറ്റർ','1¼ മീറ്റർ']}];
+function initMixed(){
+  const it=mixs[Math.floor(Math.random()*mixs.length)];
+  document.getElementById('mxQ').innerText=it.q;
+  const box=document.getElementById('mxOpts');box.innerHTML='';
+  shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){showToast('ശരി!');setTimeout(initMixed,700);}else showToast('തെറ്റ്',1400,false);};box.appendChild(b);});
+}
+
+/* BUILD */
+const bds=[{q:'4 സമഭാഗത്തിൽ 3 എണ്ണം',n:3,d:4},{q:'3 സമഭാഗത്തിൽ 1',n:1,d:3},{q:'6 സമഭാഗത്തിൽ 2',n:2,d:6},{q:'8 സമഭാഗത്തിൽ 4',n:4,d:8},{q:'2 സമഭാഗത്തിൽ 1',n:1,d:2},{q:'6 സമഭാഗത്തിൽ 5',n:5,d:6}];
+let curB=null;
+function initBuild(){curB=bds[Math.floor(Math.random()*bds.length)];document.getElementById('bdQ').innerText=curB.q;document.getElementById('bdN').value='';document.getElementById('bdD').value='';}
+function checkBuild(){if(parseInt(document.getElementById('bdN').value)===curB.n && parseInt(document.getElementById('bdD').value)===curB.d){showToast('ശരി! '+curB.n+'/'+curB.d);setTimeout(initBuild,800);}else showToast('മുകളിൽ എടുത്ത ഭാഗം / താഴെ ആകെ ഭാഗം',2000,false);}
+
+/* MEMORY */
+const pairs=[{id:1,val:'½'},{id:1,val:'²⁄₄'},{id:2,val:'⅓'},{id:2,val:'²⁄₆'},{id:3,val:'⅔'},{id:3,val:'⁴⁄₆'},{id:4,val:'¼'},{id:4,val:'കാൽ'},{id:5,val:'¾'},{id:5,val:'മുക്കാൽ'},{id:6,val:'1½'},{id:6,val:'ഒന്നര'}];
+let flipped=[],matched=0,moves=0;
+function initMem(){
+  const g=document.getElementById('memoryGrid');g.innerHTML='';flipped=[];matched=0;moves=0;
+  document.getElementById('memoryMoves').innerText='നീക്കങ്ങൾ: 0';
+  shuffle(pairs).forEach(it=>{const c=document.createElement('div');c.className='memory-card font-bold';c.dataset.id=it.id;c.innerHTML='<div>'+it.val+'</div>';c.onclick=()=>flip(c);g.appendChild(c);});
+}
+function flip(card){
+  if(flipped.length<2 && !card.classList.contains('revealed') && !card.classList.contains('matched')){
+    card.classList.add('revealed');flipped.push(card);
+    if(flipped.length===2){moves++;document.getElementById('memoryMoves').innerText='നീക്കങ്ങൾ: '+moves;
+      setTimeout(()=>{const[a,b]=flipped;if(a.dataset.id===b.dataset.id){a.classList.replace('revealed','matched');b.classList.replace('revealed','matched');matched+=2;if(matched===pairs.length)showToast('ഗംഭീരം! 🏆');}else{a.classList.remove('revealed');b.classList.remove('revealed');}flipped=[];},550);
+    }
+  }
+}
+
+/* RACE */
+let racePts=0;
+function initRace(){racePts=0;document.getElementById('racePts').innerText=0;document.getElementById('raceCar').style.left='0%';nextRace();}
+function nextRace(){
+  const bank=[{q:'²⁄₄ = ?',a:'½',o:['½','⅓','¼']},{q:'കാൽ = ?',a:'¼',o:['¼','½','¾']},{q:'³⁄₆ = ?',a:'½',o:['½','⅓','⅙']},{q:'1+½',a:'1½',o:['1½','1¼','½']}];
+  const it=bank[Math.floor(Math.random()*bank.length)];
+  document.getElementById('raceQ').innerText=it.q;
+  const box=document.getElementById('raceOpts');box.innerHTML='';
+  shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>{if(o===it.a){racePts=Math.min(100,racePts+20);showToast('+20');}else showToast('തെറ്റ്',1000,false);document.getElementById('racePts').innerText=racePts;document.getElementById('raceCar').style.left=racePts+'%';if(racePts>=100)showToast('വിജയം! 🏁');else nextRace();};box.appendChild(b);});
+}
+
+/* QUICK */
+let qk=0;
+function initQuick(){
+  const bank=[{q:'പകുതി = ?',a:'½',o:['½','⅓','¼']},{q:'നാലിൽ ഒന്ന്',a:'¼',o:['¼','½','¾']},{q:'²⁄₆ = ?',a:'⅓',o:['⅓','½','⅔']},{q:'മുക്കാൽ',a:'¾',o:['¾','¼','½']}];
+  const it=bank[Math.floor(Math.random()*bank.length)];
+  document.getElementById('qkQ').innerText=it.q;
+  const box=document.getElementById('qkOpts');box.innerHTML='';
+  shuffle(it.o).forEach(o=>{const b=document.createElement('button');b.className='quiz-opt py-3 text-xl';b.innerText=o;b.onclick=()=>{if(o===it.a){qk++;showToast('ശരി!');}else showToast('തെറ്റ്',900,false);document.getElementById('qkScore').innerText='സ്കോർ: '+qk;initQuick();};box.appendChild(b);});
+}
+
+/* COLOR */
+let clNeed=3,clTotal=6;
+function initColor(){
+  const sets=[{t:6,n:3,q:'6 ഭാഗത്തിൽ പകുതിക്ക് നിറം — എത്ര കഷണം?'},{t:8,n:4,q:'8 ഭാഗത്തിൽ പകുതി'},{t:4,n:1,q:'4 ഭാഗത്തിൽ കാലിന് നിറം'},{t:4,n:3,q:'4 ഭാഗത്തിൽ മുക്കാലിന് നിറം'},{t:3,n:2,q:'3 ഭാഗത്തിൽ ⅔ നിറം'}];
+  const it=sets[Math.floor(Math.random()*sets.length)];
+  clNeed=it.n;clTotal=it.t;
+  document.getElementById('clQ').innerText=it.q;
+  const box=document.getElementById('clParts');box.innerHTML='';
+  for(let i=0;i<it.t;i++){
+    const d=document.createElement('div');
+    d.className='w-12 h-12 rounded bg-slate-200 border-2 border-slate-400 cursor-pointer';
+    d.onclick=()=>d.classList.toggle('bg-sky-400');
+    box.appendChild(d);
+  }
+}
+function checkColor(){
+  const n=[...document.getElementById('clParts').children].filter(c=>c.classList.contains('bg-sky-400')).length;
+  if(n===clNeed){showToast('ശരി! '+clNeed+'/'+clTotal);setTimeout(initColor,900);}
+  else showToast('ഇപ്പോൾ '+n+' നിറം. വേണ്ടത് '+clNeed,2000,false);
+}
+
+/* QUIZ */
+const quizData=[
+  {q:'പകുതി ഭിന്നസംഖ്യയായി?',o:['⅓','½','¼','⅔'],a:1},
+  {q:'ഭാഗങ്ങൾ ഒരുപോലെ അല്ലെങ്കിൽ?',o:['എന്നാലും ½ ആണ്','ഭിന്നമായി പറയാൻ പാടില്ല','എപ്പോഴും ¼','മുഴുവനാണ്'],a:1},
+  {q:'നാല് സമഭാഗത്തിൽ ഒന്ന്?',o:['½','⅓','¼','¾'],a:2},
+  {q:'²⁄₄ = ?',o:['⅓','½','¼','¾'],a:1},
+  {q:'¾ സാധാരണ ഭാഷയിൽ?',o:['കാൽ','അര','മുക്കാൽ','ഒന്നര'],a:2},
+  {q:'⅓ എന്നാൽ?',o:['മൂന്നിൽ ഒന്ന്','മൂന്നിൽ രണ്ട്','കാൽ','പകുതി'],a:0},
+  {q:'³⁄₆ = ?',o:['⅓','½','⅔','⅙'],a:1},
+  {q:'²⁄₆ = ?',o:['⅓','½','⅔','¼'],a:0},
+  {q:'⁴⁄₆ = ?',o:['⅓','½','⅔','¼'],a:2},
+  {q:'8 സമഭാഗത്തിൽ പകുതിക്ക് എത്ര കഷണം?',o:['2','3','4','8'],a:2},
+  {q:'1 + ½ = ?',o:['1½','1¼','½','2'],a:0},
+  {q:'2 + ¼ = ?',o:['2¼','2½','1¼','¼'],a:0},
+  {q:'കാൽ മീറ്റർ = ?',o:['½ മീറ്റർ','¼ മീറ്റർ','¾ മീറ്റർ','1 മീറ്റർ'],a:1},
+  {q:'ഭിന്നസംഖ്യ ഉദാഹരണം?',o:['12','½','100','കോടി'],a:1},
+  {q:'മുഴുവൻ വട്ടം + കാൽ വട്ടം = ?',o:['1¼','½','¾','2'],a:0}
+];
+let qi=0,qs=0;
+function initQuiz(){qi=0;qs=0;document.getElementById('quizResultArea').style.display='none';document.getElementById('quizQuestionArea').style.display='block';loadQ();}
+function loadQ(){
+  document.getElementById('quizProgress').innerText=(qi+1)+'/15';
+  const q=quizData[qi];
+  document.getElementById('questionText').innerText=(qi+1)+'. '+q.q;
+  const og=document.getElementById('optionsGrid');og.innerHTML='';
+  q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-opt py-3';b.innerText=o;b.onclick=()=>chkQ(i,b);og.appendChild(b);});
+}
+function chkQ(i,btn){
+  const c=quizData[qi].a;
+  document.querySelectorAll('#optionsGrid .quiz-opt').forEach(b=>b.disabled=true);
+  if(i===c){btn.classList.add('bg-green-100','border-green-500');qs++;showToast('ശരി!',700);}
+  else{btn.classList.add('bg-red-100','border-red-500');document.querySelectorAll('#optionsGrid .quiz-opt')[c].classList.add('bg-green-100','border-green-500');showToast('തെറ്റ്',700,false);}
+  setTimeout(()=>{qi++;if(qi<quizData.length)loadQ();else{document.getElementById('quizQuestionArea').style.display='none';document.getElementById('quizResultArea').style.display='block';document.getElementById('finalScore').innerText=qs;}},1000);
+}
+
+let mL=null,mR=null;
+function selM(side,el){
+  if(el.classList.contains('matched'))return;
+  document.querySelectorAll('#match-'+side+' .match-item:not(.matched)').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+  if(side==='left')mL=el;else mR=el;
+  if(mL&&mR){if(mL.dataset.id===mR.dataset.id){mL.className=mR.className='match-item matched';showToast('ശരി!',800);}else{showToast('തെറ്റ്',800,false);mL.classList.remove('selected');mR.classList.remove('selected');}mL=mR=null;}
+}
+function resetM(){document.querySelectorAll('#matchScreen .match-item').forEach(e=>e.className='match-item');mL=mR=null;}
+function downloadPDF(){html2pdf().set({margin:12,filename:'Std5_Maths_Unit5_Test.pdf',html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(document.getElementById('printableQP')).save();}
+
+initPie();initEqual();initName();initBar();initHalfTable();initBuild();initColor();
+</script>
+</body>
+</html>
